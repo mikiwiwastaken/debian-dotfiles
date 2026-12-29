@@ -12,7 +12,7 @@ echo "===> Installing packages"
 sudo apt update
 sudo apt install -y i3-wm alacritty polybar feh rofi dunst picom \
   xz-utils curl ca-certificates fontconfig libnotify-bin brightnessctl \
-  playerctl vim-nox nodejs
+  playerctl vim-nox nodejs npm
 sudo usermod -aG video "$USER"
 sudo tee /etc/udev/rules.d/90-backlight.rules >/dev/null <<'EOF'
 ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
@@ -51,6 +51,11 @@ for item in "$REPO_DIR"/*; do
   cp -r "$item" "$HOME/"
 done
 shopt -u dotglob
+
+echo "===> Setting npm global config"
+mkdir -p ~/.npm-global
+npm config set prefix ~/.npm-global
+export PATH="$HOME/.npm-global/bin:$PATH"
 
 echo "===> Installing Vim plugins"
 vim -es -u "$HOME/.vimrc" +PlugInstall +qall || true

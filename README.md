@@ -36,7 +36,7 @@ A Gruvbox dark rice for Debian.
     sudo apt update
     sudo apt install i3-wm alacritty polybar feh rofi dunst picom \
         xz-utils curl ca-certificates fontconfig libnotify-bin brightnessctl \
-        playerctl vim-nox nodejs
+        playerctl vim-nox nodejs npm
     sudo usermod -aG video $USER
     sudo tee /etc/udev/rules.d/90-backlight.rules > /dev/null << 'EOF'
     ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
@@ -53,6 +53,12 @@ A Gruvbox dark rice for Debian.
     fc-cache -f
 
 #### Config files
+
+Set npm global config:
+
+    mkdir -p ~/.npm-global
+    npm config set prefix ~/.npm-global
+    export PATH="$HOME/.npm-global/bin:$PATH"
 
 Back up your existing configs first. Then, from the cloned folder:
 

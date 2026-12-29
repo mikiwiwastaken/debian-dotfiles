@@ -35,3 +35,5 @@ alias gpl='git pull --ff-only'
 alias gf='git fetch'
 
 PS1='[\u@\h \W]\$ '
+
+export PATH="$HOME/.npm-global/bin:$PATH"
