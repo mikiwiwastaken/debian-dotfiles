@@ -4,16 +4,17 @@ A Gruvbox dark rice for Debian.
 
 ## Components
 
-| Role | Tool |
-|---|---|
-| Window manager | i3 |
-| Terminal | Alacritty |
-| Bar | Polybar |
-| Wallpaper | feh |
-| Launcher | Rofi |
-| Notifications | Dunst |
-| Compositor | Picom |
-| Font | JetbrainsMono Nerd Font |
+| Role           | Tool                     |
+| -------------- | ------------------------ |
+| Window manager | i3                       |
+| Terminal       | Alacritty                |
+| Bar            | Polybar                  |
+| Wallpaper      | feh                      |
+| Launcher       | Rofi                     |
+| Notifications  | Dunst                    |
+| Compositor     | Picom                    |
+| Font           | JetbrainsMono Nerd Font  |
+| Editor         | Vim (vim-plug, coc.nvim) |
 
 ## Install
 
@@ -34,17 +35,20 @@ A Gruvbox dark rice for Debian.
 
     sudo apt update
     sudo apt install i3-wm alacritty polybar feh rofi dunst picom \
-        xz-utils curl fontconfig libnotify-bin brightnessctl playerctl
+        xz-utils curl ca-certificates fontconfig libnotify-bin brightnessctl \
+        playerctl vim-nox nodejs
     sudo usermod -aG video $USER
     sudo tee /etc/udev/rules.d/90-backlight.rules > /dev/null << 'EOF'
     ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
     EOF
+    curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 #### Font
 
     mkdir -p ~/.local/share/fonts/JetBrainsMono
     curl -L -o /tmp/JetBrainsMono.tar.xz \
-        https://github.com/ryanoasis/nerd-fonts/release/latest/download/JetBrainsMono.tar.xz
+        https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz
     tar -xf /tmp/JetBrainsMono.tar.xz -C ~/.local/share/fonts/JetBrainsMono
     fc-cache -f
 
@@ -52,9 +56,11 @@ A Gruvbox dark rice for Debian.
 
 Back up your existing configs first. Then, from the cloned folder:
 
-    mkdir -p ~/.config
-    cp -r i3 polybar dunst picom alacritty rofi ~/.config/
+    mkdir -p ~/.config ~/Pictures/Wallpapers
+    cp -r .config/{i3,polybar,dunst,picom,alacritty,rofi} ~/.config/
+    cp .bashrc .vimrc ~/
     cp Pictures/Wallpapers/wallpaper.png ~/Pictures/Wallpapers/
+    vim -es -u ~/.vimrc +PlugInstall +qall
 
 Touchpad:
 
