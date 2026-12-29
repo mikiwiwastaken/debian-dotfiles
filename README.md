@@ -34,7 +34,7 @@ A Gruvbox dark rice for Debian.
 
     sudo apt update
     sudo apt install i3-wm alacritty polybar feh rofi dunst picom \
-        xz-utils curl libnotify-bin brightnessctl playerctl
+        xz-utils curl fontconfig libnotify-bin brightnessctl playerctl
     sudo usermod -aG video $USER
 
 #### Font

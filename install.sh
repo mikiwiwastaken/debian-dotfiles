@@ -11,7 +11,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "===> Installing packages"
 sudo apt update
 sudo apt install -y i3-wm alacritty polybar feh rofi dunst picom \
-	xz-utils curl libnotify-bin brightnessctl playerctl
+	xz-utils curl font-config libnotify-bin brightnessctl playerctl
 sudo usermod -aG video "$USER"
 
 echo "===> Installing JetBrainsMono Nerd Font"
