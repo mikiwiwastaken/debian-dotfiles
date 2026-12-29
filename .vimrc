@@ -22,8 +22,6 @@ set scrolloff=8
 set splitright
 set splitbelow
 
-set undofile
-
 set updatetime=250
 
 set nobackup
@@ -37,6 +35,7 @@ set wildmode=longest:full,full
 
 set undofile
 set undodir=~/.vim/undo//
+call mkdir(expand('~/.vim/undo'), 'p', 0700)
 
 " =========================
 " Restore cursor position
@@ -308,7 +307,8 @@ let g:coc_global_extensions = [
     \ 'coc-html',
     \ 'coc-css',
     \ 'coc-json',
-    \ 'coc-pyright'
+    \ 'coc-pyright',
+    \ 'coc-sh'
     \ ]
 
 nmap <silent> gd <Plug>(coc-definition)
