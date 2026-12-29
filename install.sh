@@ -11,8 +11,11 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "===> Installing packages"
 sudo apt update
 sudo apt install -y i3-wm alacritty polybar feh rofi dunst picom \
-	xz-utils curl font-config libnotify-bin brightnessctl playerctl
+	xz-utils curl ca-certificates fontconfig libnotify-bin brightnessctl playerctl
 sudo usermod -aG video "$USER"
+sudo tee /etc/udev/rules.d/90-backlight.rules > /dev/null << 'EOF'
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
+EOF
 
 echo "===> Installing JetBrainsMono Nerd Font"
 FONT_DIR="$HOME/.local/share/fonts/JetBrainsMono"
@@ -26,35 +29,25 @@ if [[ ! -f "$FONT_DIR/JetBrainsMonoNerdFont-Regular.ttf" ]]; then
 	fc-cache -f
 fi
 
-echo "===> Copying config files"
-BACKUP="$HOME/backup-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$HOME/.config"
-mkdir -p "$HOME/Pictures/Wallpapers"
+echo "===> Copying dotfiles"
+BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
+shopt -s dotglob
+for item in "$REPO_DIR"/*; do
+	case "$(basename "$item")" in
+		.git | .gitignore | install.sh | README.md | LICENSE) continue ;;
+	esac
 
-for name in i3 polybar dunst picom alacritty rofi; do
-  SRC="$REPO_DIR/.config/$name"
-  if [[ ! -d "$SRC" ]]; then
-    echo "Skipped $name: $SRC not found" >&2
-    continue
-  fi
-  if [[ -e "$HOME/.config/$name" ]]; then
-    mkdir -p "$BACKUP"
-    mv "$HOME/.config/$name" "$BACKUP/.config/"
-  fi
-  cp -r "$SRC" "$HOME/.config/"
-  echo "Copied $name"
+	while IFS= read -r -d '' file; do
+		rel="${file#"$REPO_DIR"/}"
+		if [[ -f "$HOME/$rel" ]]; then
+			mkdir -p "$BACKUP/$(dirname "$rel")"
+			cp -a "$HOME/$rel" "$BACKUP/$rel"
+		fi
+	done < <(find "$item" -type f -print0)
+
+	cp -r "$item" "$HOME/"
 done
-
-WALL="Pictures/Wallpapers/wallpaper.png"
-if [[ -f "$REPO_DIR/$WALL" ]]; then
-  if [[ -f "$HOME/$WALL" ]]; then
-    mkdir -p "$BACKUP"
-    cp "$HOME/$WALL" "$BACKUP/Pictures/Wallpapers/"
-  fi
-  cp "$REPO_DIR/$WALL" "$HOME/$WALL"
-else
-  echo "Skipped wallpaper: $REPO_DIR/$WALL not found" >&2
-fi
+shopt -u dotglob
 
 echo "===> Configuring touchpad"
 sudo mkdir -p /etc/X11/xorg.conf.d
@@ -69,5 +62,7 @@ Section "InputClass"
 EndSection
 EOF
 
-[[ -d "$BACKUP" ]] && echo "Old files saved to $BACKUP"
+if [[ -d "$BACKUP" ]]; then
+	echo "Old files saved to $BACKUP"
+fi
 echo "Done. Reboot to apply all changes."

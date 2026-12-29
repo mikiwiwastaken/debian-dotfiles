@@ -36,6 +36,9 @@ A Gruvbox dark rice for Debian.
     sudo apt install i3-wm alacritty polybar feh rofi dunst picom \
         xz-utils curl fontconfig libnotify-bin brightnessctl playerctl
     sudo usermod -aG video $USER
+    sudo tee /etc/udev/rules.d/90-backlight.rules > /dev/null << 'EOF'
+    ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
+    EOF
 
 #### Font
 
