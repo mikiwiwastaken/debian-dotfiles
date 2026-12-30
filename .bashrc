@@ -5,6 +5,11 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+export EDITOR="vim"
+export VISUAL="vim"
+
+export PATH="$HOME/.npm-global/bin:$PATH"
+
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
@@ -35,5 +40,3 @@ alias gpl='git pull --ff-only'
 alias gf='git fetch'
 
 PS1='[\u@\h \W]\$ '
-
-export PATH="$HOME/.npm-global/bin:$PATH"
