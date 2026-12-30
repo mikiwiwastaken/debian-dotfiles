@@ -243,8 +243,6 @@ let g:gruvbox_contrast_dark = 'medium'
 let g:gruvbox_italic = 1
 let g:gruvbox_bold = 1
 
-colorscheme gruvbox
-
 augroup TransparentBackground
     autocmd!
     autocmd ColorScheme * highlight Normal guibg=NONE ctermbg=NONE
@@ -256,6 +254,8 @@ augroup TransparentBackground
     autocmd ColorScheme * highlight Folded guibg=NONE ctermbg=NONE
     autocmd ColorScheme * highlight VertSplit guibg=NONE ctermbg=NONE
 augroup END
+
+colorscheme gruvbox
 
 " =========================
 " Syntax highlighting

@@ -1,4 +1,4 @@
-# Dotfiles
+# Debian dotfiles
 
 A Gruvbox dark rice for Debian.
 
