@@ -203,7 +203,7 @@ nnoremap <leader>us :set spell!<CR>
 " Terminal
 " =========================
 
-nnoremap <leader>tt :botright 12split<CR>:terminal<CR>
+nnoremap <silent> <leader>tt :botright terminal ++rows=12<CR>
 
 tnoremap <Esc><Esc> <C-\><C-n>
 
