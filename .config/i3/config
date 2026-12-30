@@ -191,7 +191,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # start other programs
-exec_always --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/wallpaper.png
+exec_always --no-startup-id feh --bg-fill ~/.config/i3/wallpaper.png
 exec_always --no-startup-id "pkill polybar; sleep 0.1; polybar main"
 exec --no-startup-id dunst
 exec --no-startup-id picom
