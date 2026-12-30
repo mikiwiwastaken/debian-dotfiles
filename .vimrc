@@ -310,7 +310,8 @@ let g:coc_global_extensions = [
     \ 'coc-css',
     \ 'coc-json',
     \ 'coc-pyright',
-    \ 'coc-sh'
+    \ 'coc-sh',
+    \ 'coc-prettier'
     \ ]
 
 nmap <silent> gd <Plug>(coc-definition)
