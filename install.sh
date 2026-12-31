@@ -11,7 +11,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "===> Installing packages"
 sudo apt update
 sudo apt install -y i3-wm polybar feh rofi dunst picom alacritty ranger \
-  xz-utils curl ca-certificates fontconfig libnotify-bin \
+  xz-utils curl ca-certificates fontconfig libnotify-bin file \
   brightnessctl playerctl vim-nox nodejs npm
 sudo usermod -aG video "$USER"
 sudo tee /etc/udev/rules.d/90-backlight.rules >/dev/null <<'EOF'
