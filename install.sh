@@ -10,9 +10,9 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "===> Installing packages"
 sudo apt update
-sudo apt install -y i3-wm alacritty polybar feh rofi dunst picom \
-  xz-utils curl ca-certificates fontconfig libnotify-bin brightnessctl \
-  playerctl vim-nox nodejs npm
+sudo apt install -y i3-wm polybar feh rofi dunst picom alacritty ranger \
+  xz-utils curl ca-certificates fontconfig libnotify-bin \
+  brightnessctl playerctl vim-nox nodejs npm
 sudo usermod -aG video "$USER"
 sudo tee /etc/udev/rules.d/90-backlight.rules >/dev/null <<'EOF'
 ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
