@@ -15,6 +15,7 @@ A Gruvbox Dark rice for Debian.
 | Terminal       | Alacritty               |
 | Editor         | Vim                     |
 | File manager   | Ranger                  |
+| System monitor | htop                    |
 | Theme          | Gruvbox Dark            |
 | Font           | JetbrainsMono Nerd Font |
 
