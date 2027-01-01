@@ -36,9 +36,9 @@ A Gruvbox Dark rice for Debian.
 #### Packages
 
     sudo apt update
-    sudo apt install -y i3-wm polybar feh rofi dunst picom alacritty ranger \
-      xz-utils curl ca-certificates fontconfig libnotify-bin file \
-      brightnessctl playerctl vim-nox nodejs npm
+    sudo apt install -y i3-wm polybar feh rofi dunst picom alacritty \
+      xz-utils curl ca-certificates fontconfig libnotify-bin file brightnessctl playerctl \
+      vim-nox nodejs npm ranger htop
     sudo usermod -aG video $USER
     sudo tee /etc/udev/rules.d/90-backlight.rules > /dev/null << 'EOF'
     ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
