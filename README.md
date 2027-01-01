@@ -65,16 +65,15 @@ Set npm global config:
 
 Back up your existing configs first. Then, from the cloned folder:
 
-    mkdir -p ~/.config ~/Pictures/Wallpapers
-    cp -r .config/{i3,polybar,dunst,picom,alacritty,rofi} ~/.config/
+    mkdir -p ~/.config
+    cp -r .config/{i3,polybar,dunst,picom,alacritty,rofi,ranger} ~/.config/
     cp .bashrc .vimrc ~/
-    cp Pictures/Wallpapers/wallpaper.png ~/Pictures/Wallpapers/
 
 Install Vim plugins:
 
     vim -es -u ~/.vimrc +PlugInstall +qall
 
-Touchpad:
+#### Touchpad
 
     sudo mkdir -p /etc/X11/xorg.conf.d
     sudo tee /etc/X11/xorg.conf.d/40-touchpad.conf > /dev/null << 'EOF'
